@@ -68,9 +68,8 @@ public enum AppConstants {
         public static let defaultODAMetadataURL       = URL(string: "https://zzz.haus/oda.json")!
         public static var defaultODAMetadataURLString: String { defaultODAMetadataURL.absoluteString }
 
-        // Proxied from upstream SideSign
-        public static let defaultClientInfo           = "<PC> <Windows;6.2(0,0);9200> <com.apple.AuthKit/1 (com.apple.iTunes/12.12.4.1)>"  // Jkcoxson (Windows) client info
-        public static let defaultUserAgent            = "akd/1.0 CFNetwork/808.1.4"
+        public static let defaultClientInfo           = "<MacBookPro13,3> <Mac OS X;26.6;25F84> <com.apple.AuthKit/1 (com.apple.akd/1.0)>"
+        public static let defaultUserAgent            = "akd/1.0 CFNetwork/811.5.4 Darwin/16.7.0"
 
         public enum URLs {
             public static let grandSlamLookup = Constants.Anisette.URLs.grandSlamLookup
@@ -95,8 +94,8 @@ public enum AppConstants {
         }
 
         public enum Servers {
-            public static let defaultSource        = "https://raw.githubusercontent.com/dddd-zdf/sidestore-extfix/main/anisette-servers.json"
-            public static let defaultServerURL     = "https://ani.jkcoxson.com"
+            public static let defaultSource        = "https://servers.sidestore.io/servers.json"
+            public static let defaultServerURL     = "https://mac-ani.jkcoxson.com"
             public static let connectivityCheckURL = URL(string: "https://www.apple.com/library/test/success.html")!
         }
 

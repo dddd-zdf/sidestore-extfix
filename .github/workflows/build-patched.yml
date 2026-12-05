@@ -2,8 +2,8 @@ name: Build patched SideStore
 
 # SideStore develop (12ff39c) with a patch so SideSign also signs ExtensionKit extensions in
 # Extensions/ (patches/sidesign-extensions.patch), needed by Background Sync for Immich.
-# Anisette defaults: Jkcoxson server, the server list in anisette-servers.json, Windows client info
-# (SideStore/AppConstants.swift). A v* tag also publishes a GitHub release with the IPA.
+# Anisette defaults use the Jkcoxson macOS server and the SideStore server list.
+# A v* tag also publishes both IPAs to a GitHub release.
 on:
   workflow_dispatch:
   push:
@@ -46,13 +46,25 @@ jobs:
           path: SideStore.ipa
           retention-days: 30
 
+      - name: Package LiveContainer with patched SideStore
+        run: bash scripts/ci/package-livecontainer.sh SideStore.ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LiveContainer+SideStore-${{ env.MARKETING_VERSION }}
+          path: LiveContainer+SideStore.ipa
+          if-no-files-found: error
+          retention-days: 30
+
       - name: Release
         if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp SideStore.ipa "SideStore-${MARKETING_VERSION}.ipa"
-          gh release create "${{ github.ref_name }}" "SideStore-${MARKETING_VERSION}.ipa" --title "SideStore ${MARKETING_VERSION}"             --notes "SideStore develop 12ff39c with SideSign signing ExtensionKit extensions (Extensions/). Install it like SideStore; see the README."
+          gh release create "$GITHUB_REF_NAME" "SideStore-${MARKETING_VERSION}.ipa" "LiveContainer+SideStore.ipa" \
+            --title "SideStore ${MARKETING_VERSION}" \
+            --notes "SideStore develop 12ff39c with ExtensionKit signing, available standalone and bundled with LiveContainer. See the README for installation."
 
       - uses: actions/upload-artifact@v4
         if: failure()

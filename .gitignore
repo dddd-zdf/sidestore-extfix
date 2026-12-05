@@ -42,6 +42,7 @@ xcuserdata
 
 Payload/
 **/SideStore.ipa
+/LiveContainer+SideStore.ipa
 **/SideBackup.ipa
 **/*.dSYM
 
@@ -104,3 +105,4 @@ tmp
 
 scratch*.sh
 *.sh
+!/scripts/ci/package-livecontainer.sh

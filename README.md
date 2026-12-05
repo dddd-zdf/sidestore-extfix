@@ -1,16 +1,18 @@
 # SideStore with ExtensionKit signing (sidestore-extfix)
 
-This is [SideStore](https://github.com/SideStore/SideStore) (develop `12ff39c`) with one fix: its signer
-(SideSign) also signs **ExtensionKit extensions**, which live in an app's `Extensions/` folder. Official
+This fork of [SideStore](https://github.com/SideStore/SideStore) (develop `12ff39c`) patches SideSign
+to also sign **ExtensionKit extensions**, which live in an app's `Extensions/` folder. Official
 SideStore only signs `PlugIns/`, so apps with an ExtensionKit extension fail to install with a free
 Apple account. [Background Sync for Immich](https://github.com/dddd-zdf/background-sync-for-immich)
-needs this. Everything else is SideStore as-is.
+needs this.
 
 Changes from upstream:
 - `patches/sidesign-extensions.patch`: SideSign signs `Extensions/` too (applied at build time).
-- Anisette: defaults to the Jkcoxson server and the list in `anisette-servers.json`, with Windows client
-  info, because SideStore's default servers stopped working for Apple sign-in (error 80045/503) in
-  October 2026.
+- Anisette defaults to `https://mac-ani.jkcoxson.com` with MacBookPro13,3 AuthKit client info for
+  macOS 26.6 (25F84) and the `akd/1.0 CFNetwork/811.5.4 Darwin/16.7.0` user agent. It uses the official
+  SideStore server list at `https://servers.sidestore.io/servers.json`. Automatic server rotation and
+  On-Device Anisette both default to off. The fork's `anisette-servers.json` still serves existing
+  configurations and lists the macOS server first.
 - Pairing files with both Lockdown and Remote Pairing keys (as iloader writes them) import correctly.
 
 ## Install
@@ -18,11 +20,17 @@ Changes from upstream:
 1. Install official SideStore first, following [its guide](https://docs.sidestore.io) (e.g. with iloader).
 2. Download `SideStore-<version>.ipa` from this repo's [Releases](../../releases) and open it in
    SideStore (or install it with iloader). It replaces SideStore and keeps your apps and settings.
-3. If Apple sign-in fails: Settings > Anisette Servers, pick **Jkcoxson**; under User Customizations >
-   Anisette Client Configuration, Fetch, then Save as Overrides; reset adi.pb and sign in again.
+3. If upgrading with saved Anisette settings, turn off On-Device Anisette under User Customizations
+   if enabled, then select the Jkcoxson macOS server (`https://mac-ani.jkcoxson.com`) in Settings >
+   Anisette Servers. Check for saved Windows headers under User Customizations > Anisette Client
+   Configuration.
 
-**Vibe-coded:** the changes in this fork were written largely with an AI coding assistant. They're
-tested live on the author's own iPhone, but use this build at your own risk.
+For a combined install, download `LiveContainer+SideStore.ipa` from the workflow artifacts or a
+tagged release. It embeds this fork's freshly built SideStore in the latest stable LiveContainer
+(3.8.0 at the time of this change). Install the combined IPA with iloader or Impactor using the
+[LiveContainer + SideStore installation guide](https://livecontainer.github.io/docs/installation/lc_sidestore).
+
+**Vibe-coded:** the changes in this fork were written largely with an AI coding assistant.
 
 This fork follows SideStore develop until the fix is upstream. Not affiliated with the SideStore team.
 License: AGPL-3.0, same as SideStore.
