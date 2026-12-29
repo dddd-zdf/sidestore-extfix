@@ -22,7 +22,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - run: brew install ldid
+      - name: Install prebuilt ldid
+        run: |
+          curl -fsSL https://github.com/ProcursusTeam/ldid/releases/latest/download/ldid_macosx_x86_64 -o /usr/local/bin/ldid
+          chmod +x /usr/local/bin/ldid
+          ldid --version || true
 
       - name: Download built SideStore IPA
         env:
