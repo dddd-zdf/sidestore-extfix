@@ -24,8 +24,10 @@ jobs:
 
       - run: brew install ldid xcbeautify
 
-      - name: Apply SideSign patch
-        run: git -C Dependencies/SideSign apply --verbose ../../patches/sidesign-extensions.patch
+      - name: Apply SideSign patches
+        run: |
+          git -C Dependencies/SideSign apply --verbose ../../patches/sidesign-extensions.patch
+          git -C Dependencies/SideSign apply --verbose ../../patches/sidesign-grandslam-headers.patch
 
       - name: Set version
         run: |
