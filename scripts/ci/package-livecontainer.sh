@@ -21,10 +21,17 @@ trap 'rm -rf -- "$work"' EXIT
 curl --fail --location --retry 3 --silent --show-error \
     "https://github.com/LiveContainer/LiveContainer/releases/download/nightly/LiveContainer+SideStore.ipa" \
     --output "$work/template.ipa"
-curl --fail --location --retry 3 --silent --show-error \
-    "https://github.com/LiveContainer/dylibify/releases/download/1.0/dylibify" \
-    --output "$work/dylibify"
-chmod +x "$work/dylibify"
+if [[ "$(uname -m)" == "arm64" ]]; then
+    curl --fail --location --retry 3 --silent --show-error \
+        "https://github.com/LiveContainer/dylibify/releases/download/1.0/dylibify" \
+        --output "$work/dylibify"
+    chmod +x "$work/dylibify"
+else
+    curl --fail --location --retry 3 --silent --show-error \
+        "https://raw.githubusercontent.com/LiveContainer/dylibify/master/main.m" \
+        --output "$work/dylibify.m"
+    clang "$work/dylibify.m" -framework Foundation -fobjc-arc -o "$work/dylibify"
+fi
 
 unzip -q "$work/template.ipa" -d "$work/template"
 unzip -q "$input_ipa" -d "$work/built"
