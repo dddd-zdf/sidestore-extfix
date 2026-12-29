@@ -19,7 +19,7 @@ work=$(mktemp -d "${TMPDIR:-/tmp}/package-livecontainer.XXXXXX")
 trap 'rm -rf -- "$work"' EXIT
 
 curl --fail --location --retry 3 --silent --show-error \
-    "https://github.com/LiveContainer/LiveContainer/releases/latest/download/LiveContainer+SideStore.ipa" \
+    "https://github.com/LiveContainer/LiveContainer/releases/download/nightly/LiveContainer+SideStore.ipa" \
     --output "$work/template.ipa"
 curl --fail --location --retry 3 --silent --show-error \
     "https://github.com/LiveContainer/dylibify/releases/download/1.0/dylibify" \
